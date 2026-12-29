@@ -1,0 +1,46 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getProject, projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+  }));
+}
+
+const { slug } = Astro.params;
+const project = getProject(slug ?? "");
+
+if (!project) {
+  return Astro.redirect("/proyectos");
+}
+---
+
+<Layout title={project.title} description={project.summary}>
+  <section class="wrap page-hero">
+    <p class="kicker">{project.year} · {project.role}</p>
+    <h1>{project.title}</h1>
+    <p>{project.summary}</p>
+  </section>
+  <section class="wrap section detail-grid">
+    <div
+      class="detail-visual"
+      style={`background: linear-gradient(145deg, ${project.accent}, #1b1916 68%);`}
+    ></div>
+    <article class="panel">
+      <p>{project.description}</p>
+      <div class="tags" style="margin-top: 1.2rem;">
+        {project.stack.map((item) => <span class="tag">{item}</span>)}
+      </div>
+      <div class="detail-links">
+        {project.liveUrl && (
+          <a class="btn btn-primary" href={project.liveUrl}>Ver demo</a>
+        )}
+        {project.repoUrl && (
+          <a class="btn btn-ghost" href={project.repoUrl}>Código</a>
+        )}
+        <a class="btn btn-ghost" href="/proyectos">Volver</a>
+      </div>
+    </article>
+  </section>
+</Layout>

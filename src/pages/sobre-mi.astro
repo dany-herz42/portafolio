@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, skills } from "../data/site";
+---
+
+<Layout title="Sobre mí" description={`Sobre ${site.name}, ${site.role.toLowerCase()}.`}>
+  <section class="wrap page-hero">
+    <p class="kicker">Perfil</p>
+    <h1>Sobre mí</h1>
+    <p>Me interesa construir software que se entienda rápido y se pueda mantener sin drama.</p>
+  </section>
+  <section class="wrap section about-grid">
+    <article class="panel">
+      <p>
+        Soy {site.name}, {site.role.toLowerCase()} en {site.location}. Trabajo en interfaces, APIs y sitios estáticos,
+        con especial atención a la claridad del producto y a la calidad del código.
+      </p>
+      <p>
+        Me gusta dejar cada proyecto documentado: qué problema resolvía, qué decisiones tomé y qué aprendí al
+        terminarlo.
+      </p>
+      <p>
+        Cuando tomo un proyecto, empiezo por el problema, defino el alcance mínimo útil y entrego una primera versión
+        que se pueda probar de verdad.
+      </p>
+    </article>
+    <aside class="panel">
+      <h2 style="font-size: 1.6rem; margin-bottom: 1rem;">Cómo trabajo</h2>
+      <p>Alcance claro, entregas cortas y comunicación directa.</p>
+      <div class="skills" style="margin-top: 1.2rem;">
+        {skills.map((skill) => <span class="skill">{skill}</span>)}
+      </div>
+    </aside>
+  </section>
+</Layout>

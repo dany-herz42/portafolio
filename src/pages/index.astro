@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+import { site, skills } from "../data/site";
+
+const featured = projects.filter((project) => project.featured);
+---
+
+<Layout>
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">{site.availability}</p>
+      <h1>Hola, soy {site.name}.</h1>
+      <p class="hero-copy">{site.tagline} Este espacio reúne los proyectos que he construido y cómo trabajo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/proyectos">Ver proyectos</a>
+        <a class="btn btn-ghost" href="/contacto">Hablemos</a>
+      </div>
+    </div>
+    <dl class="hero-card">
+      <dt>Rol</dt>
+      <dd>{site.role}</dd>
+      <dt>Ubicación</dt>
+      <dd>{site.location}</dd>
+      <dt>Enfoque</dt>
+      <dd>Interfaces claras, código mantenible y entregas concretas.</dd>
+    </dl>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Proyectos destacados</h2>
+      <a href="/proyectos">Ver todos</a>
+    </div>
+    <div class="grid">
+      {featured.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>Herramientas</h2>
+    </div>
+    <div class="skills">
+      {skills.map((skill) => <span class="skill">{skill}</span>)}
+    </div>
+  </section>
+</Layout>

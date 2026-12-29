@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site } from "../data/site";
+---
+
+<Layout title="Contacto" description={`Contacta a ${site.name} para un proyecto o colaboración.`}>
+  <section class="wrap page-hero">
+    <p class="kicker">Contacto</p>
+    <h1>Hablemos</h1>
+    <p>Cuéntame qué quieres construir. Respondo por correo con el siguiente paso.</p>
+  </section>
+  <section class="wrap section contact-grid">
+    <form class="panel form" id="contact-form">
+      <label>
+        Nombre
+        <input type="text" name="name" required autocomplete="name" />
+      </label>
+      <label>
+        Correo
+        <input type="email" name="email" required autocomplete="email" />
+      </label>
+      <label>
+        Mensaje
+        <textarea name="message" required></textarea>
+      </label>
+      <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+    </form>
+    <aside class="panel">
+      <h2 style="font-size: 1.6rem; margin-bottom: 1rem;">Datos</h2>
+      <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p style="margin-top: 0.8rem;">{site.location}</p>
+      <p style="margin-top: 0.8rem;">{site.availability}</p>
+      <div class="detail-links">
+        <a class="btn btn-ghost" href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-ghost" href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+      </div>
+    </aside>
+  </section>
+</Layout>
+
+<script define:vars={{ email: site.email }}>
+  const form = document.querySelector("#contact-form");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get("name") ?? "");
+    const from = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+    const subject = encodeURIComponent(`Mensaje de ${name}`);
+    const body = encodeURIComponent(`${message}\n\n— ${name} (${from})`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  });
+</script>

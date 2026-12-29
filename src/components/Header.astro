@@ -1,0 +1,37 @@
+---
+import { nav, site } from "../data/site";
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="/">{site.name}<span>.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      Menú
+    </button>
+    <nav class="nav" id="site-nav">
+      {
+        nav.map((item) => {
+          const href = item.href.replace(/\/$/, "") || "/";
+          const current = pathname === href || (href !== "/" && pathname.startsWith(href));
+          return (
+            <a href={item.href} aria-current={current ? "page" : undefined}>
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#site-nav");
+
+  toggle?.addEventListener("click", () => {
+    const open = nav?.classList.toggle("is-open");
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+</script>

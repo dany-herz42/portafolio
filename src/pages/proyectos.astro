@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { projects } from "../data/projects";
+---
+
+<Layout title="Proyectos" description="Proyectos seleccionados de desarrollo de software.">
+  <section class="wrap page-hero">
+    <p class="kicker">Trabajo</p>
+    <h1>Proyectos</h1>
+    <p>Una selección de trabajos personales y de práctica. Cada ficha explica el problema, el rol y las herramientas usadas.</p>
+  </section>
+  <section class="wrap section">
+    <div class="grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+</Layout>

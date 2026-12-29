@@ -1,0 +1,14 @@
+---
+import { site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© {new Date().getFullYear()} {site.name}. Portafolio personal.</p>
+    <div class="footer-links">
+      <a href={`mailto:${site.email}`}>Correo</a>
+      <a href={site.github} target="_blank" rel="noreferrer">GitHub</a>
+      <a href={site.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</footer>
