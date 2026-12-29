@@ -1,12 +1,13 @@
 ---
 import { nav, site } from "../data/site";
+import { stripBase, withBase } from "../lib/paths";
 
-const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const pathname = stripBase(Astro.url.pathname);
 ---
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="logo" href="/">{site.name}<span>.</span></a>
+    <a class="logo" href={withBase("/")}>{site.name}<span>.</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       Menú
     </button>
@@ -16,7 +17,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
           const href = item.href.replace(/\/$/, "") || "/";
           const current = pathname === href || (href !== "/" && pathname.startsWith(href));
           return (
-            <a href={item.href} aria-current={current ? "page" : undefined}>
+            <a href={withBase(item.href)} aria-current={current ? "page" : undefined}>
               {item.label}
             </a>
           );

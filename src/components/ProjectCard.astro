@@ -1,5 +1,6 @@
 ---
 import type { Project } from "../data/projects";
+import { withBase } from "../lib/paths";
 
 interface Props {
   project: Project;
@@ -8,7 +9,7 @@ interface Props {
 const { project } = Astro.props;
 ---
 
-<a class="project-card" href={`/proyectos/${project.slug}`}>
+<a class="project-card" href={withBase(`/proyectos/${project.slug}`)}>
   <div class="project-visual" style={`background: linear-gradient(135deg, ${project.accent}, #1b1916 70%);`}></div>
   <div class="project-body">
     <div class="project-meta">

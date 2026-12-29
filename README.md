@@ -25,3 +25,11 @@ npm run preview
 ```
 
 `npm run build` genera el sitio estático en `dist/`.
+
+## Publicación
+
+El sitio se publica en GitHub Pages:
+
+https://dany-herz42.github.io/portafolio/
+
+En local, con `base` configurado, ábrelo en `http://localhost:4321/portafolio/`.

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { withBase } from "../lib/paths";
 ---
 
 <Layout title="Página no encontrada">
@@ -8,8 +9,8 @@ import Layout from "../layouts/Layout.astro";
     <h1>Esta página no existe</h1>
     <p>El enlace puede estar desactualizado. Vuelve al inicio o revisa los proyectos.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="/">Ir al inicio</a>
-      <a class="btn btn-ghost" href="/proyectos">Ver proyectos</a>
+      <a class="btn btn-primary" href={withBase("/")}>Ir al inicio</a>
+      <a class="btn btn-ghost" href={withBase("/proyectos")}>Ver proyectos</a>
     </div>
   </section>
 </Layout>
